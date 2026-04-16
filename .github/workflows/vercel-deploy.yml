@@ -1,0 +1,37 @@
+# Optional: deploy on every push to `main` after you add GitHub secrets (see comments below).
+# Fastest path without this file: https://vercel.com/new → Import Git → select repo → Deploy.
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install and build
+        run: npm ci && npm run build
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+          working-directory: ./
+
+# Add these GitHub repo secrets (Settings → Secrets and variables → Actions):
+# VERCEL_TOKEN      — Vercel → Settings → Tokens → Create
+# VERCEL_ORG_ID     — from .vercel/project.json after `vercel link`, or Team Settings → General
+# VERCEL_PROJECT_ID — same file / project settings on Vercel
