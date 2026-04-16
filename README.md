@@ -1,4 +1,10 @@
-# React + TypeScript + Vite
+# Boring Job Board
+
+A satirical job board (React, TypeScript, Vite): anti-hype listings, marketing-mode overlay, Signal Detector. Pushes to `main` trigger a production build on Vercel when the repo is connected.
+
+---
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
