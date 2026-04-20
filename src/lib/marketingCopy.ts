@@ -35,9 +35,9 @@ export const footer: { line1: CopyPair; line2: CopyPair } = {
   line1: { plain: 'No fluff. Just jobs.', marketing: 'Maximum fluff. Just journeys.' },
   line2: {
     plain:
-      'Signal Detector is unscientific entertainment. Shortcut: Alt+Shift+C toggles Cold Reality Mode.',
+      'Signal Detector is unscientific entertainment.',
     marketing:
-      'Signal Detector is alignment theater. Shortcut: Alt+Shift+C reveals the spreadsheet truth.',
+      'Signal Detector is alignment theater.',
   },
 }
 

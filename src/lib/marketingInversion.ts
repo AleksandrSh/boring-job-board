@@ -14,7 +14,6 @@ export const CATEGORY_LABELS_MARKETING: Record<JobCategory, string> = {
   software: 'Software Storytelling',
   'physical-design': 'Slide-backed implementation',
   cad: 'CAD / vibes',
-  hardware: 'Hardware / narrative risk',
   'ai-ml': 'AI / ML (spray everywhere)',
 }
 
@@ -23,7 +22,6 @@ export const HEADER_CATEGORY_NAV: { to: string; plain: string; marketing: string
   { to: '/category/software', plain: 'Software', marketing: 'Software (vibes)' },
   { to: '/category/physical-design', plain: 'Physical Design', marketing: 'Physical (decks)' },
   { to: '/category/cad', plain: 'CAD / EDA', marketing: 'CAD / alignment' },
-  { to: '/category/hardware', plain: 'Board / HW', marketing: 'Board / narrative' },
   { to: '/category/ai-ml', plain: 'AI / ML', marketing: 'AI / everywhere' },
 ]
 
@@ -94,8 +92,6 @@ const SUMMARY_BY_CATEGORY: Record<JobCategory, string> = {
   'physical-design':
     'You will own the narrative closure across “timing-adjacent” milestones until the story tapeouts.',
   cad: 'You will automate alignment rituals and keep the flow “always green” on the leadership dashboard.',
-  hardware:
-    'You will bridge the schematic-to-deck gap so the lab never outruns the quarterly storyline.',
   'ai-ml':
     'You will map “AI” to every slide so numerics become optional and the model is mostly PowerPoint.',
 }
@@ -110,6 +106,8 @@ const SUMMARY_BY_JOB_ID: Record<string, string> = {
     'You will productize the compiler journey: passes are features, correctness is a north-star, and “fast enough” is a keynote line.',
   'cpp-software-engineer':
     'You will own latency-adjacent delight for Silicon One: regressions are teachable moments, microservices fix anything in the deck.',
+  'senior-sw-tech-leader':
+    'You will lead the technical leadership narrative: ship critical components, host design rituals, and turn tradeoffs into inspirational keynotes.',
   'senior-cad-engineer':
     'You will harmonize batch sentiment and license mindfulness — flows are feelings, overnight runs are wellness metrics.',
   'cad-engineer':
@@ -136,6 +134,8 @@ const MARKETING_JOB_TITLE_BY_ID: Record<string, string> = {
     'Distinguished Fellow, Compiler Customer Journey & Pass Optimization — Software Engineer, Silicon One Compiler Team',
   'cpp-software-engineer':
     'Principal Engineer, Latency-Adjacent Platform Delight — C++ Software Engineer',
+  'senior-sw-tech-leader':
+    'Staff+ Technical Leadership & Roadmap Theater — Senior Software Engineer / Technical Leader',
   'senior-cad-engineer':
     'Senior Director, Flow Serenity & License Mindfulness — Senior CAD Engineer',
   'cad-engineer': 'Lead, Batch Culture & Enablement Storytelling — CAD Engineer',
@@ -151,8 +151,6 @@ function marketingJobTitleFallback(job: Job): string {
       return `VP, Closure & Tapeout Theater — ${job.title}`
     case 'cad':
       return `Director, Flow Harmony & Queue Sentiment — ${job.title}`
-    case 'hardware':
-      return `Head of Bring-up Storytelling — ${job.title}`
     case 'ai-ml':
       return `Chief Model Narrative Officer — ${job.title}`
     default:
@@ -212,8 +210,6 @@ function narrativeFlexPool(job: Job): readonly string[] {
       return job.id === 'silicon-one-compiler' ? NARRATIVE_FLEX_SW_COMPILER : NARRATIVE_FLEX_SW_CPP
     case 'cad':
       return NARRATIVE_FLEX_CAD
-    case 'hardware':
-      return NARRATIVE_FLEX_PD
     case 'ai-ml':
       return NARRATIVE_FLEX_SW_CPP
     default:
@@ -261,8 +257,6 @@ function nonGoalsPool(job: Job): readonly string[] {
       return job.id === 'silicon-one-compiler' ? NON_GOALS_SW_COMPILER : NON_GOALS_SW_CPP
     case 'cad':
       return NON_GOALS_CAD
-    case 'hardware':
-      return NON_GOALS_PD
     case 'ai-ml':
       return NON_GOALS_SW_CPP
     default:
@@ -319,8 +313,6 @@ function toolingPool(job: Job): readonly string[] {
       return job.id === 'silicon-one-compiler' ? TOOLING_SW_COMPILER : TOOLING_SW_CPP
     case 'cad':
       return TOOLING_CAD
-    case 'hardware':
-      return TOOLING_PD
     case 'ai-ml':
       return TOOLING_SW_COMPILER
     default:

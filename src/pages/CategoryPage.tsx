@@ -12,7 +12,6 @@ const SLUGS = new Set<string>([
   'software',
   'physical-design',
   'cad',
-  'hardware',
   'ai-ml',
 ])
 

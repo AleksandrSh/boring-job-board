@@ -9,7 +9,7 @@ import { pick } from '../lib/marketing'
 import { home, homeHeroCaptionsMarketing } from '../lib/marketingCopy'
 import { CATEGORY_LABELS_MARKETING } from '../lib/marketingInversion'
 
-const ORDER: JobCategory[] = ['software', 'physical-design', 'cad', 'hardware', 'ai-ml']
+const ORDER: JobCategory[] = ['software', 'physical-design', 'cad', 'ai-ml']
 
 /** Rotating lines under the hero image — dog as hype judge, no “mascot” wording. */
 const HERO_CAPTIONS = [

@@ -49,7 +49,7 @@ export function SignalDetector() {
           <span>{pick(signalDetector.high, m)}</span>
         </div>
       </div>
-      <button type="button" className="btn" onClick={() => setRan(true)}>
+      <button type="button" className="btn btn--primary signal-cta" onClick={() => setRan(true)}>
         {pick(signalDetector.calculate, m)}
       </button>
       {ran ? (

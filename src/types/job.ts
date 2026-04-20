@@ -2,7 +2,6 @@ export type JobCategory =
   | 'software'
   | 'physical-design'
   | 'cad'
-  | 'hardware'
   | 'ai-ml'
 
 export type NoBsTag =
@@ -44,7 +43,6 @@ export const CATEGORY_LABELS: Record<JobCategory, string> = {
   software: 'Software Engineering',
   'physical-design': 'Physical Design',
   cad: 'CAD / EDA',
-  hardware: 'Hardware / Board Design',
   'ai-ml': 'AI / ML (specific, non-hype)',
 }
 

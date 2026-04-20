@@ -33,6 +33,11 @@ body {
   line-height: 1.45;
 }
 
+html {
+  /* Keeps in-page anchors visible under sticky header */
+  scroll-padding-top: 140px;
+}
+
 a {
   color: inherit;
 }
@@ -54,6 +59,12 @@ a {
 .site-header {
   border-bottom: 1px solid var(--border);
   padding: 20px 0 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .site-header__row {
@@ -330,6 +341,18 @@ a {
   margin: 0 0 8px;
 }
 
+.signal-cta {
+  margin-top: 6px;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .signal-cta {
+    width: 100%;
+  }
+}
+
 .nobs__title {
   margin: 0 0 6px;
 }
@@ -444,6 +467,83 @@ a {
   color: var(--muted);
 }
 
+.reality-disclaimer strong {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.reality-bars {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.reality-bar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 56px;
+  gap: 12px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 520px) {
+  .reality-bar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.reality-bar-label {
+  color: var(--text);
+}
+
+.reality-bar-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #14161b;
+  overflow: hidden;
+}
+
+.reality-bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.06) 10%,
+    transparent 10%,
+    transparent 20%
+  );
+  background-size: 18px 100%;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.reality-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(233, 194, 74, 0.18), rgba(233, 194, 74, 0.48));
+  border-right: 1px solid rgba(233, 194, 74, 0.5);
+}
+
+html.marketing-mode .reality-bar-fill {
+  background: linear-gradient(90deg, rgba(255, 122, 168, 0.2), rgba(255, 122, 168, 0.55));
+  border-right-color: rgba(255, 122, 168, 0.55);
+}
+
+.reality-bar-val {
+  color: var(--muted);
+  text-align: right;
+}
+
+.reality-footnote {
+  margin: 10px 0 0;
+}
+
 .depth-track {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -510,6 +610,16 @@ a {
   font-size: 0.85rem;
 }
 
+.site-footer a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--yellow);
+}
+
 .cold-shell {
   max-width: 900px;
   margin: 0 auto;
@@ -563,6 +673,55 @@ html.marketing-mode {
   --yellow: #ff7aa8;
   --yellow-bg: rgba(255, 122, 168, 0.14);
   --danger: #ff9c6a;
+}
+
+html.marketing-mode body {
+  background: radial-gradient(1200px 700px at 10% -10%, rgba(255, 122, 168, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 110% 0%, rgba(233, 194, 74, 0.14), transparent 55%),
+    var(--bg);
+}
+
+/* Visual watermark + mode separation (non-interactive) */
+html.marketing-mode body::before {
+  content: 'MARKETING MODE · SATIRE · MARKETING MODE · SATIRE ·';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: rotate(-12deg);
+  transform-origin: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lift content above watermark */
+html.marketing-mode #root,
+html.marketing-mode .layout {
+  position: relative;
+  z-index: 1;
+}
+
+html.marketing-mode .layout {
+  border-left: 2px dashed rgba(255, 122, 168, 0.45);
+  border-right: 2px dashed rgba(255, 122, 168, 0.45);
+}
+
+html.marketing-mode .panel,
+html.marketing-mode .subpanel {
+  border-color: rgba(255, 122, 168, 0.28);
+  box-shadow: 0 0 0 1px rgba(233, 194, 74, 0.06) inset;
+}
+
+html.marketing-mode .btn--primary {
+  border-color: rgba(255, 122, 168, 0.55);
+  background: rgba(255, 122, 168, 0.12);
 }
 
 html.marketing-mode .site-logo {

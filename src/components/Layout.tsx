@@ -7,7 +7,7 @@ import { Header } from './Header'
 import { MarketingStrip } from './MarketingStrip'
 
 export function Layout() {
-  const { coldReality, setColdReality, marketingMode, toggleColdReality } = useAppPreferences()
+  const { coldReality, setColdReality, marketingMode } = useAppPreferences()
   const m = marketingMode
 
   useEffect(() => {
@@ -19,17 +19,6 @@ export function Layout() {
     document.documentElement.classList.toggle('marketing-mode', marketingMode)
     return () => document.documentElement.classList.remove('marketing-mode')
   }, [marketingMode])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
-        e.preventDefault()
-        toggleColdReality()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [toggleColdReality])
 
   if (coldReality) {
     return (
@@ -57,6 +46,17 @@ export function Layout() {
       <footer className="site-footer">
         <p>{pick(footer.line1, m)}</p>
         <p className="muted">{pick(footer.line2, m)}</p>
+        <p className="muted">
+          A personal initiative by recruiter{' '}
+          <a
+            href="https://www.linkedin.com/in/aleksandr-shabanov/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Alexander Shabanov
+          </a>
+          . Lower expectations accordingly.
+        </p>
       </footer>
     </div>
   )
